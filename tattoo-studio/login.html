@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Ink Flow Estúdio de Tatuagem</title>
+    <meta name="description" content="Faça login ou cadastre-se no Ink Flow para acompanhar seus agendamentos e histórico.">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .auth-container {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .auth-box {
+            background-color: var(--secondary-dark);
+            padding: 3rem;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--primary-dark);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            background-color: transparent;
+            color: var(--text-gray);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .auth-tab.active {
+            background-color: var(--accent-red);
+            color: var(--text-light);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .forgot-password {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .forgot-password a {
+            color: var(--accent-red);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-login {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .social-login p {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .social-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 0 0.5rem;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .social-btn:hover {
+            background-color: var(--accent-red);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">INK FLOW</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sobre.html">Sobre Nós</a></li>
+                <li><a href="portfolio.html">Portfólio</a></li>
+                <li><a href="servicos.html">Serviços</a></li>
+                <li><a href="agendamento.html">Agendamento</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <a href="login.html">
+                <svg class="profile-icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+                    <button class="auth-tab" onclick="switchTab('register')">Cadastro</button>
+                </div>
+
+                <!-- Formulário de Login -->
+                <form id="login-form" class="auth-form active">
+                    <h2 style="text-align: center; margin-bottom: 2rem; color: var(--accent-red);">
+                        Bem-vindo de volta!
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="login-email">E-mail</label>
+                        <input type="email" id="login-email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Senha</label>
+                        <input type="password" id="login-password" name="password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="remember-me" style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="checkbox" id="remember-me" name="remember" style="width: auto; margin-right: 0.5rem;">
+                            Lembrar de mim
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%; margin-bottom: 1rem;">
+                        Entrar
+                    </button>
+
+                    <div class="forgot-password">
+                        <a href="#" onclick="showForgotPassword()">Esqueceu sua senha?</a>
+                    </div>
+                </form>
+
+                <!-- Formulário de Cadastro -->
+                <form id="register-form" class="auth-form">
+                    <h2 style="text-align: center; margin-bottom: 2rem; color: var(--accent-red);">
+                        Crie sua conta
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="register-name">Nome Completo</label>
+                        <input type="text" id="register-name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-email">E-mail</label>
+                        <input type="email" id="register-email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-phone">Telefone</label>
+                        <input type="tel" id="register-phone" name="phone" placeholder="(11) 99999-9999">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-birth">Data de Nascimento</label>
+                        <input type="date" id="register-birth" name="birth" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-password">Senha</label>
+                        <input type="password" id="register-password" name="password" required minlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-confirm">Confirmar Senha</label>
+                        <input type="password" id="register-confirm" name="confirm-password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newsletter" style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="checkbox" id="newsletter" name="newsletter" style="width: auto; margin-right: 0.5rem;">
+                            Quero receber novidades por e-mail
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-terms" style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="checkbox" id="register-terms" name="terms" required style="width: auto; margin-right: 0.5rem;">
+                            Concordo com os <a href="#" style="color: var(--accent-red);">termos de uso</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">
+                        Criar Conta
+                    </button>
+                </form>
+
+                <div class="social-login">
+                    <p>Ou entre com:</p>
+                    <a href="#" class="social-btn">Google</a>
+                    <a href="#" class="social-btn">Facebook</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem;">
+            <a href="https://instagram.com/inkflowsp" target="_blank" style="color: var(--text-gray); text-decoration: none; padding: 0.5rem; border: 1px solid #333; border-radius: 4px; transition: all 0.3s ease;" aria-label="Instagram">Instagram</a>
+            <a href="https://tiktok.com/@inkflowsp" target="_blank" style="color: var(--text-gray); text-decoration: none; padding: 0.5rem; border: 1px solid #333; border-radius: 4px; transition: all 0.3s ease;" aria-label="TikTok">TikTok</a>
+            <a href="https://wa.me/5511999999999" target="_blank" style="color: var(--text-gray); text-decoration: none; padding: 0.5rem; border: 1px solid #333; border-radius: 4px; transition: all 0.3s ease;" aria-label="WhatsApp">WhatsApp</a>
+        </div>
+        <div style="text-align: center; color: var(--text-gray); font-size: 0.9rem;">
+            <p>&copy; 2024 Ink Flow Estúdio de Tatuagem Ltda. Todos os direitos reservados.</p>
+            <p>São Paulo, SP - Brasil | CNPJ: 00.000.000/0001-00</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        function switchTab(tab) {
+            // Remover classe active de todas as abas e formulários
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            
+            // Adicionar classe active na aba e formulário selecionados
+            event.target.classList.add('active');
+            document.getElementById(tab + '-form').classList.add('active');
+        }
+
+        function showForgotPassword() {
+            alert('Funcionalidade de recuperação de senha será implementada. Por enquanto, entre em contato conosco pelo WhatsApp: (11) 99999-9999');
+        }
+
+        // Validação adicional para o formulário de cadastro
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm').value;
+            const birthDate = new Date(document.getElementById('register-birth').value);
+            const today = new Date();
+            const age = today.getFullYear() - birthDate.getFullYear();
+
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                alert('As senhas não coincidem!');
+                return;
+            }
+
+            if (age < 18) {
+                e.preventDefault();
+                alert('Você deve ter pelo menos 18 anos para se cadastrar.');
+                return;
+            }
+        });
+
+        // Simulação de login bem-sucedido
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (email && password) {
+                alert('Login realizado com sucesso! Redirecionando...');
+                // Aqui seria feito o redirecionamento para uma área do cliente
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
